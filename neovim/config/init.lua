@@ -80,7 +80,7 @@ vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 --    },
 --})
 -- -- Enable plugins
---<plugin-name> = require("<plugin-name>")
+--require("<plugin-name>").setup()
 
 -- --------------------------
 -- Color schemes
@@ -106,7 +106,7 @@ vim.pack.add({
     {
         src = "https://github.com/nvim-tree/nvim-tree.lua",
         name = "nvim-tree",
-        version = "v1.18.0",
+        version = "v1.20.0",
     },
 })
 
@@ -345,21 +345,38 @@ vim.pack.add({
    {
        src = "https://github.com/mfussenegger/nvim-dap",
        name = "dap",
-       version = "0.10.0",
+       version = "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
    },
    {
-       src = "https://github.com/rcarriga/nvim-dap-ui",
-       name = "dap-ui",
-       version = "v4.0.0",
-   },
-   {
-       src = "https://github.com/nvim-neotest/nvim-nio",
-       name = "nio",
-       version = "v1.10.1",
+       src = "https://github.com/igorlfs/nvim-dap-view",
+       name = "dap-view",
+       version = "v1.3.0",
    },
 })
 
-require("dapui").setup()
+require("dap-view").setup({
+    auto_toggle = true,
+    windows = {
+        size = 0.5,
+        position = "right",
+    },
+    winbar = {
+        default_section = "scopes",
+        controls = {
+            enabled = true,
+            position = "right",
+            buttons = {
+                "play",
+                "step_into",
+                "step_over",
+                "step_out",
+                "step_back",
+                "run_last",
+                "terminate",
+            },
+        },
+     },
+})
 
 -- DAP Adapter setup for Python
 local dap = require('dap')
@@ -415,24 +432,10 @@ dap.configurations.python = {
     },
 }
 
--- Open dap-ui when debug is run
-local dapui = require 'dapui'
-dap.listeners.before.attach.dapui_config = function()
-    dapui.open()
-end
-dap.listeners.before.launch.dapui_config = function()
-    dapui.open()
-end
-dap.listeners.before.event_terminated.dapui_config = function()
-    dapui.close()
-end
-dap.listeners.before.event_exited.dapui_config = function()
-    dapui.close()
-end
-
 -- Debug keymaps
 vim.keymap.set("n", "<leader>db", "<cmd>DapToggleBreakpoint<CR>", { desc = "Debug: Toggle Breakpoint" })
 vim.keymap.set("n", "<leader>ds", "<cmd>DapContinue<CR>", { desc = "Debug: Start/Continue" })
+vim.keymap.set("n", "<leader>dr", "<cmd>DapToggleRepl<CR>", { desc = "Debug: Toggle REPL" })
 vim.keymap.set("n", "<leader>dt", "<cmd>DapTerminate<CR>", { desc = "Debug: Terminate" })
 vim.keymap.set("n", "<leader>dj", "<cmd>DapStepInto<CR>", { desc = "Debug: Step Into" })
 vim.keymap.set("n", "<leader>dk", "<cmd>DapStepOver<CR>", { desc = "Debug: Step Over" })
