@@ -1,9 +1,9 @@
-ARG base_image="debian:trixie-20261104-slim"
+ARG base_image="debian:trixie-20261123-slim"
 
 FROM ${base_image}
 
 ARG image_name="neovim"
-ARG image_version="0.2.0"
+ARG image_version="0.2.1"
 
 LABEL image_name="${image_name}"
 LABEL image_version="${image_version}"
@@ -27,7 +27,7 @@ RUN curl -fsSL -o "/opt/neovim.tar.gz" https://github.com/neovim/neovim/releases
   && rm "/opt/neovim.tar.gz"
 
 # Install Node.js with NPM
-ARG node_version="v24.22.2"
+ARG node_version="v24.22.3"
 RUN curl -fsSL -o "/opt/node.tar.gz" https://nodejs.org/dist/${node_version}/node-${node_version}-linux-x64.tar.gz \
   && tar -xzf "/opt/node.tar.gz" -C "/opt/" \
   && rm "/opt/node.tar.gz"
